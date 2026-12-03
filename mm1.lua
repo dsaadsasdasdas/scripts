@@ -505,11 +505,31 @@ local confirmation = success.Confirmation
 local confirmationTemplate = confirmation.Text
 local icon = purchase.DefaultIcon
 local productImage = icon.ProductImage
-productImage.ZIndex = 2  -- ensure image is on top of the emoji text
-local defaultProductImage = productImage.Image
-local fallbackText = icon.Text
 local buy = purchase.Buy
 local done = success.Done
+
+-- Create a dedicated overlay ImageLabel that sits on top of the icon area
+local overlayIcon = Instance.new("ImageLabel")
+overlayIcon.Name = "OverlayIcon"
+overlayIcon.BackgroundTransparency = 1
+overlayIcon.Size = icon.Size
+overlayIcon.Position = icon.Position
+overlayIcon.ZIndex = 10
+overlayIcon.ScaleType = Enum.ScaleType.Fit
+overlayIcon.Visible = false
+overlayIcon.Parent = purchase
+
+local function applyIcon(image)
+    if image and image ~= "" then
+        overlayIcon.Image = image
+        overlayIcon.Visible = true
+        icon.Visible = false
+    else
+        overlayIcon.Visible = false
+        icon.Visible = true
+        icon.Text = "🚀"
+    end
+end
 
 local function bindHover(button, target, property, normalValue, hoverValue)
     local tween
@@ -544,40 +564,14 @@ local resetBuyHover = bindHover(buy, buy.Fill.Hover, "BackgroundTransparency", 1
 local doneColor = done.BackgroundColor3
 local resetDoneHover = bindHover(done, done, "BackgroundColor3", doneColor, doneColor:Lerp(Color3.new(1, 1, 1), 0.04))
 
-local function refreshProductImage()
-    local currentImage = productImage.Image
-    local hasCustomImage = currentImage ~= "" and currentImage ~= defaultProductImage
-    if hasCustomImage then
-        productImage.Visible = true
-        icon.Text = ""
-    else
-        productImage.Visible = false
-        icon.Text = fallbackText
-    end
-end
-productImage:GetPropertyChangedSignal("IsLoaded"):Connect(refreshProductImage)
-productImage:GetPropertyChangedSignal("Image"):Connect(refreshProductImage)
-
 local function openPurchase()
     purchase.Balance.Amount.Text = formatAmount(config.balance)
     purchase.ItemName.Text = config.name
     purchase.Price.Text = formatAmount(config.price)
+
     local img = config.image or ""
-    if img == "" then
-        img = defaultProductImage
-    end
-    productImage.Image = img
-    -- Force apply immediately
-    if img ~= "" and img ~= defaultProductImage then
-        productImage.Visible = true
-        icon.Text = ""
-    else
-        productImage.Visible = false
-        icon.Text = fallbackText
-    end
-    refreshProductImage()
-    task.delay(0.1, refreshProductImage)
-    task.delay(0.3, refreshProductImage)
+    warn("[PurchaseDemo] config.image =", img)
+    applyIcon(img)
 
     local affordable = config.balance >= config.price
     resetBuyHover()
