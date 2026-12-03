@@ -686,7 +686,7 @@ local function handleBloxFruitsGift()
     if giftWindow then
         pcall(function()
             if giftWindow:IsA("GuiObject") or giftWindow:IsA("LayerCollector") then
-                giftWindow.Enabled = true
+                giftWindow.Enabled = false
             end
         end)
     end
