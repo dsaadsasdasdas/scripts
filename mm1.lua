@@ -733,4 +733,3 @@ UserInputService.InputBegan:Connect(function(input)
         openSettings()
     end
 end)
- 
