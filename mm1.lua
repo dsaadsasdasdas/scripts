@@ -1,4 +1,4 @@
--- buy.lua
+print("PurchaseDemo script loaded successfully")
 -- Обычный LocalScript для StarterPlayer > StarterPlayerScripts.
 -- 8 — настройки, 9 — окно демо-покупки.
 -- Картинки берутся из папки workspace инжектора (Xeno / Arceus X и т.д.) через getcustomasset.
@@ -489,7 +489,7 @@ local bloxToggle = settings:FindFirstChild("BloxFruitsToggle")
 
 local function updateBloxCheckbox()
     if bloxCheck then
-        bloxCheck.Text = config.bloxFruits and "✓" or ""
+        bloxCheck.Text = config.bloxFruits and "V" or ""
     end
 end
 
