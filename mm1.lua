@@ -544,18 +544,34 @@ local doneColor = done.BackgroundColor3
 local resetDoneHover = bindHover(done, done, "BackgroundColor3", doneColor, doneColor:Lerp(Color3.new(1, 1, 1), 0.04))
 
 local function refreshProductImage()
-    local showImage = productImage.Image ~= "" and productImage.IsLoaded
-    productImage.Visible = showImage
-    icon.Text = if showImage then "" else fallbackText
+    local hasImage = productImage.Image ~= "" and productImage.Image ~= defaultProductImage
+    productImage.Visible = hasImage or productImage.IsLoaded
+    if hasImage then
+        productImage.Visible = true
+        icon.Text = ""
+    else
+        productImage.Visible = productImage.IsLoaded
+        icon.Text = if productImage.IsLoaded then "" else fallbackText
+    end
 end
 productImage:GetPropertyChangedSignal("IsLoaded"):Connect(refreshProductImage)
+productImage:GetPropertyChangedSignal("Image"):Connect(refreshProductImage)
 
 local function openPurchase()
     purchase.Balance.Amount.Text = formatAmount(config.balance)
     purchase.ItemName.Text = config.name
     purchase.Price.Text = formatAmount(config.price)
-    productImage.Image = if config.image == "" then defaultProductImage else config.image
+    local img = if config.image == "" then defaultProductImage else config.image
+    productImage.Image = img
+    -- Force show for custom assets (getcustomasset may not set IsLoaded immediately)
+    if img ~= "" and img ~= defaultProductImage then
+        productImage.Visible = true
+        icon.Text = ""
+    end
     refreshProductImage()
+    -- Extra refresh after a short delay in case the asset loads asynchronously
+    task.delay(0.15, refreshProductImage)
+    task.delay(0.5, refreshProductImage)
 
     local affordable = config.balance >= config.price
     resetBuyHover()
