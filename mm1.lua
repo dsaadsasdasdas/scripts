@@ -684,11 +684,25 @@ local function handleBloxFruitsGift()
     warn("[PurchaseDemo] GiftWindow found:", giftWindow ~= nil, "ViewportOverlay found:", viewportOverlay ~= nil)
 
     if giftWindow then
+        warn("[PurchaseDemo] Disabling GiftWindow:", giftWindow:GetFullName())
         pcall(function()
-            if giftWindow:IsA("GuiObject") or giftWindow:IsA("LayerCollector") then
-                giftWindow.Enabled = false
-            end
+            giftWindow.Enabled = false
+            giftWindow.Visible = false
         end)
+        -- also try parent ScreenGui if it's a child
+        local parent = giftWindow.Parent
+        while parent and parent ~= playerGui do
+            if parent:IsA("ScreenGui") or parent:IsA("LayerCollector") then
+                pcall(function()
+                    parent.Enabled = false
+                end)
+                warn("[PurchaseDemo] Also disabled parent:", parent:GetFullName())
+                break
+            end
+            parent = parent.Parent
+        end
+    else
+        warn("[PurchaseDemo] GiftWindow NOT FOUND")
     end
 
     if viewportOverlay then
