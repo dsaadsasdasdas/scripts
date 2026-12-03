@@ -117,10 +117,18 @@ local function createGui()
         [99] = {5, "ScrollingFrame", "ImageList", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), BackgroundTransparency = 0.3, Position = UDim2.new(0, 22, 0, 440), Size = UDim2.new(0, 366, 0, 100), CanvasSize = UDim2.new(0, 0, 0, 0), ScrollBarThickness = 4, BorderSizePixel = 0}, {}},
         [100] = {99, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 8)}, {}},
         [101] = {99, "UIListLayout", "UIListLayout", {Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center}, {}},
-        [102] = {5, "Frame", "BloxFruitsCheckbox", {BackgroundColor3 = Color3.new(0.12941177, 0.13333334, 0.22352941), Position = UDim2.new(0, 22, 0, 330), Size = UDim2.new(0, 22, 0, 22)}, {}},
-        [103] = {102, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 4)}, {}},
-        [104] = {102, "TextLabel", "Check", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0), Text = "", TextColor3 = Color3.new(0.4, 0.9, 0.4), TextSize = 16, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
-        [105] = {5, "TextButton", "BloxFruitsToggle", {BackgroundTransparency = 1, Position = UDim2.new(0, 22, 0, 330), Size = UDim2.new(0, 200, 0, 22), Text = "  Blox Fruits", TextColor3 = Color3.new(0.96862745, 0.96078432, 1), TextSize = 14, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
+        [102] = {5, "Frame", "GamesPanel", {BackgroundColor3 = Color3.new(0.1, 0.1, 0.15), BorderSizePixel = 0, Position = UDim2.new(1, 10, 0, 80), Size = UDim2.new(0, 160, 0, 200)}, {}},
+        [103] = {102, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 8)}, {}},
+        [104] = {102, "UIStroke", "UIStroke", {Color = Color3.new(0.3, 0.3, 0.4), Thickness = 1}, {}},
+        [105] = {102, "TextLabel", "GamesTitle", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 24), Text = "Игры", TextColor3 = Color3.new(0.9, 0.9, 0.95), TextSize = 13, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [106] = {102, "ScrollingFrame", "GamesList", {BackgroundTransparency = 1, Position = UDim2.new(0, 4, 0, 26), Size = UDim2.new(1, -8, 1, -30), CanvasSize = UDim2.new(0, 0, 0, 0), ScrollBarThickness = 4, BorderSizePixel = 0}, {}},
+        [107] = {106, "UIListLayout", "UIListLayout", {Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder}, {}},
+        [108] = {106, "TextButton", "BloxFruitsRow", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 24), Text = "", AutoButtonColor = false}, {}},
+        [109] = {108, "Frame", "BloxFruitsCheckbox", {BackgroundColor3 = Color3.new(0.15, 0.15, 0.2), BorderSizePixel = 0, Position = UDim2.new(0, 2, 0, 2), Size = UDim2.new(0, 18, 0, 18)}, {}},
+        [110] = {109, "UICorner", "UICorner", {CornerRadius = UDim.new(0, 3)}, {}},
+        [111] = {109, "UIStroke", "UIStroke", {Color = Color3.new(0.4, 0.4, 0.5), Thickness = 1}, {}},
+        [112] = {109, "TextLabel", "Check", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0), Text = "", TextColor3 = Color3.fromRGB(100, 220, 100), TextSize = 12, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)}, {}},
+        [113] = {108, "TextLabel", "Label", {BackgroundTransparency = 1, Position = UDim2.new(0, 24, 0, 0), Size = UDim2.new(1, -24, 1, 0), Text = "Blox Fruits", TextColor3 = Color3.new(0.95, 0.95, 1), TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)}, {}},
     }
 
     local objects = {}
@@ -478,29 +486,51 @@ local function readSettings()
         image = image,
         startingBalance = balance,
         balance = balance,
+        bloxFruits = config and config.bloxFruits or false,
     }
 end
 
 local config = readSettings() or { name = "Rocket", price = 50, startingBalance = 7451, balance = 7451, icon = "", image = "", bloxFruits = false }
 
-local bloxCheckbox = settings:FindFirstChild("BloxFruitsCheckbox")
+local gamesPanel = settings:FindFirstChild("GamesPanel")
+local gamesList = gamesPanel and gamesPanel:FindFirstChild("GamesList")
+local bloxRow = gamesList and gamesList:FindFirstChild("BloxFruitsRow")
+local bloxCheckbox = bloxRow and bloxRow:FindFirstChild("BloxFruitsCheckbox")
 local bloxCheck = bloxCheckbox and bloxCheckbox:FindFirstChild("Check")
-local bloxToggle = settings:FindFirstChild("BloxFruitsToggle")
+
+warn("[PurchaseDemo] GamesPanel:", gamesPanel ~= nil, "Row:", bloxRow ~= nil, "Check:", bloxCheck ~= nil)
+
+local giftEnabled = false
 
 local function updateBloxCheckbox()
     if bloxCheck then
-        bloxCheck.Text = config.bloxFruits and "✓" or ""
+        bloxCheck.Text = giftEnabled and "✓" or ""
     end
 end
 
-if bloxToggle then
-    bloxToggle.Activated:Connect(function()
-        config.bloxFruits = not config.bloxFruits
+if bloxRow and bloxRow:IsA("GuiButton") then
+    bloxRow.Activated:Connect(function()
+        giftEnabled = not giftEnabled
+        config.bloxFruits = giftEnabled
         updateBloxCheckbox()
+        warn("[PurchaseDemo] Blox Fruits =", giftEnabled)
     end)
+else
+    warn("[PurchaseDemo] BloxFruitsRow is not a button!")
 end
 
 updateBloxCheckbox()
+
+-- Make games list scrollable
+if gamesList then
+    local layout = gamesList:FindFirstChildOfClass("UIListLayout")
+    if layout then
+        layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+            gamesList.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y + 4)
+        end)
+        gamesList.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y + 4)
+    end
+end
 
 local function openSettings()
     nameBox.Text = config.name
@@ -632,28 +662,44 @@ local function showGiftSuccess()
 end
 
 local function handleBloxFruitsGift()
-    if not config.bloxFruits then return end
+    warn("[PurchaseDemo] handleBloxFruitsGift called, giftEnabled =", giftEnabled)
+    if not giftEnabled then return end
 
-    -- Find and enable GiftWindow, disable ViewportOverlay
-    local giftWindow = playerGui:FindFirstChild("GiftWindow", true)
-    local viewportOverlay = playerGui:FindFirstChild("ViewportOverlay", true)
+    -- Search for GiftWindow and ViewportOverlay more thoroughly
+    local function findGui(name)
+        local found = playerGui:FindFirstChild(name, true)
+        if not found then
+            for _, child in ipairs(playerGui:GetChildren()) do
+                if child.Name == name then return child end
+                local nested = child:FindFirstChild(name, true)
+                if nested then return nested end
+            end
+        end
+        return found
+    end
+
+    local giftWindow = findGui("GiftWindow")
+    local viewportOverlay = findGui("ViewportOverlay")
+
+    warn("[PurchaseDemo] GiftWindow found:", giftWindow ~= nil, "ViewportOverlay found:", viewportOverlay ~= nil)
 
     if giftWindow then
-        if giftWindow:IsA("GuiObject") then
-            giftWindow.Enabled = true
-        elseif giftWindow:IsA("ScreenGui") then
-            giftWindow.Enabled = true
-        end
+        pcall(function()
+            if giftWindow:IsA("GuiObject") or giftWindow:IsA("LayerCollector") then
+                giftWindow.Enabled = true
+            end
+        end)
     end
 
     if viewportOverlay then
-        if viewportOverlay:IsA("GuiObject") then
-            viewportOverlay.Enabled = false
-        elseif viewportOverlay:IsA("ScreenGui") then
-            viewportOverlay.Enabled = false
-        end
+        pcall(function()
+            if viewportOverlay:IsA("GuiObject") or viewportOverlay:IsA("LayerCollector") then
+                viewportOverlay.Enabled = false
+            end
+        end)
     end
 
+    giftEnabled = false
     config.bloxFruits = false
     updateBloxCheckbox()
 
@@ -704,6 +750,12 @@ buy.Activated:Connect(function()
         resetDoneHover()
         show(success)
         handleBloxFruitsGift()
+        -- Close the purchase UI after a short moment so the gift notification is visible
+        task.delay(0.6, function()
+            if activePanel == success then
+                close()
+            end
+        end)
     end)
 end)
 
