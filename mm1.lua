@@ -505,6 +505,7 @@ local confirmation = success.Confirmation
 local confirmationTemplate = confirmation.Text
 local icon = purchase.DefaultIcon
 local productImage = icon.ProductImage
+productImage.ZIndex = 2  -- ensure image is on top of the emoji text
 local defaultProductImage = productImage.Image
 local fallbackText = icon.Text
 local buy = purchase.Buy
@@ -544,14 +545,14 @@ local doneColor = done.BackgroundColor3
 local resetDoneHover = bindHover(done, done, "BackgroundColor3", doneColor, doneColor:Lerp(Color3.new(1, 1, 1), 0.04))
 
 local function refreshProductImage()
-    local hasImage = productImage.Image ~= "" and productImage.Image ~= defaultProductImage
-    productImage.Visible = hasImage or productImage.IsLoaded
-    if hasImage then
+    local currentImage = productImage.Image
+    local hasCustomImage = currentImage ~= "" and currentImage ~= defaultProductImage
+    if hasCustomImage then
         productImage.Visible = true
         icon.Text = ""
     else
-        productImage.Visible = productImage.IsLoaded
-        icon.Text = if productImage.IsLoaded then "" else fallbackText
+        productImage.Visible = false
+        icon.Text = fallbackText
     end
 end
 productImage:GetPropertyChangedSignal("IsLoaded"):Connect(refreshProductImage)
@@ -561,17 +562,22 @@ local function openPurchase()
     purchase.Balance.Amount.Text = formatAmount(config.balance)
     purchase.ItemName.Text = config.name
     purchase.Price.Text = formatAmount(config.price)
-    local img = if config.image == "" then defaultProductImage else config.image
+    local img = config.image or ""
+    if img == "" then
+        img = defaultProductImage
+    end
     productImage.Image = img
-    -- Force show for custom assets (getcustomasset may not set IsLoaded immediately)
+    -- Force apply immediately
     if img ~= "" and img ~= defaultProductImage then
         productImage.Visible = true
         icon.Text = ""
+    else
+        productImage.Visible = false
+        icon.Text = fallbackText
     end
     refreshProductImage()
-    -- Extra refresh after a short delay in case the asset loads asynchronously
-    task.delay(0.15, refreshProductImage)
-    task.delay(0.5, refreshProductImage)
+    task.delay(0.1, refreshProductImage)
+    task.delay(0.3, refreshProductImage)
 
     local affordable = config.balance >= config.price
     resetBuyHover()
